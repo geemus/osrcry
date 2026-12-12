@@ -1,5 +1,5 @@
 module Osrcry
-  class License
+  class CodeOfConduct
     def self.execute
       unless Osrcry.email
         puts "Unable to create CODE_OF_CONDUCT.md due to missing email.\nPlease set ENV['OSRCRY_EMAIL'] or add git config user.email and try again."

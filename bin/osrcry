@@ -19,7 +19,7 @@ else
   arguments.each do |command|
     case command
     when 'code_of_conduct'
-      Osrcry::Contributing.execute
+      Osrcry::CodeOfConduct.execute
     when 'contributing'
       Osrcry::Contributing.execute
     when 'contributors'
