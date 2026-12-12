@@ -9,16 +9,17 @@ commands = %w{
   contributors
   init
   license
+  security
   stale
 }
 
 unless arguments.any? {|argument| commands.include?(argument)}
-  puts "Please specify: `contributing`, `contributors`, `init`, `license` and/or `stale`"
+  puts "Please specify: `code_of_conduct`, `contributing`, `contributors`, `init`, `license`, `security` and/or `stale`"
 else
   arguments.each do |command|
     case command
     when 'code_of_conduct'
-      Osrcry::Contributing.execute
+      Osrcry::CodeOfConduct.execute
     when 'contributing'
       Osrcry::Contributing.execute
     when 'contributors'
@@ -28,8 +29,11 @@ else
       Osrcry::Contributing.execute
       Osrcry::Contributors.execute
       Osrcry::License.execute
+      Osrcry::Security.execute
     when 'license'
       Osrcry::License.execute
+    when 'security'
+      Osrcry::Security.execute
     when 'stale'
       Osrcry::Stale.execute
     end
