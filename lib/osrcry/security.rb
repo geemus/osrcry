@@ -29,7 +29,7 @@ Helpful details to include:
 * Impact: what an attacker could do
 
 If you can't use GitHub, or haven't heard back within 7 days, email
-#{Osrcry.email.strip}.
+#{Osrcry.email}.
 
 ## What to Expect
 

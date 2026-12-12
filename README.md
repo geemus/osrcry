@@ -30,6 +30,10 @@ To generate an up to date CONTRIBUTORS.md:
 
     $ osrcry contributors
 
+To generate a default SECURITY.md (requires `OSRCRY_EMAIL` or git config user.email):
+
+    $ osrcry security
+
 To lookup stale issues (years, months, weeks or days old):
 
     $ osrcry stale years

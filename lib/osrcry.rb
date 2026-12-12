@@ -10,7 +10,11 @@ require File.join(dir, 'osrcry', 'version')
 module Osrcry
 
   def self.email
-    @email ||= ENV['OSRCRY_EMAIL'] || `git config user.email`
+    @email ||= begin
+      email = ENV['OSRCRY_EMAIL'].to_s.strip
+      email = `git config user.email`.strip if email.empty?
+      email unless email.empty?
+    end
   end
 
   def self.remote
@@ -18,11 +22,15 @@ module Osrcry
   end
 
   def self.repo
-    @repo ||= remote.match(%r{github.com[:\/](\w+)\/(\w+)}).captures.last
+    @repo ||= remote_captures.last
   end
 
   def self.user
-    @user ||= remote.match(%r{github.com[:\/](\w+)\/(\w+)}).captures.first
+    @user ||= remote_captures.first
+  end
+
+  def self.remote_captures
+    remote.match(%r{github\.com[:/]([\w.-]+)/([\w.-]+?)(?:\.git)?\s}).captures
   end
 
 end
